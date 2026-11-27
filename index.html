@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e090d" />
+  <title>外婆七十大寿 · 松鹤长春</title>
+  <style>
+    :root {
+      --night: #1e090d;
+      --cream: #fff4dc;
+      --muted: #e3c3bd;
+      --pink: #ff7a80;
+      --gold: #ffd991;
+      --ease: cubic-bezier(.22, .8, .24, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      color: var(--cream);
+      background: var(--night);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    button { font: inherit; }
+    button:focus-visible, [role="button"]:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    .experience {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 82%, rgba(196, 44, 48, .26), transparent 44%),
+        radial-gradient(ellipse at 50% 5%, rgba(124, 24, 32, .3), transparent 55%),
+        linear-gradient(180deg, #19070b 0%, #2a0c11 60%, #3a1118 100%);
+    }
+    .experience::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    #nightCanvas, #magicCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #nightCanvas { z-index: 1; }
+    #magicCanvas { z-index: 12; }
+
+    .ambient-glow {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: -20vh;
+      width: min(100vw, 680px);
+      height: 65vh;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(238, 66, 60, .1);
+      filter: blur(70px);
+      transition: opacity 2s ease;
+      pointer-events: none;
+    }
+
+    .sound-toggle {
+      position: absolute;
+      z-index: 40;
+      top: max(18px, env(safe-area-inset-top));
+      right: 18px;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      color: rgba(255, 244, 220, .72);
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .035);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .6s ease, background .2s ease;
+    }
+    .gift-opened .sound-toggle { opacity: 1; visibility: visible; }
+    .sound-toggle:hover { background: rgba(255, 255, 255, .09); }
+    .sound-toggle svg { width: 18px; height: 18px; }
+    .sound-toggle .sound-off { display: none; }
+    .sound-toggle.muted .sound-on { display: none; }
+    .sound-toggle.muted .sound-off { display: block; }
+
+    .intro {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(36px, env(safe-area-inset-top)) 28px max(28px, env(safe-area-inset-bottom));
+      text-align: center;
+      transition: opacity 1s var(--ease), transform 1.2s var(--ease), visibility 1.2s;
+    }
+    .gift-opened .intro {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-24px);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 24px;
+      color: var(--gold);
+      font-family: ui-serif, Georgia, serif;
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      opacity: .78;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+      opacity: .4;
+    }
+    .intro h1 {
+      margin: 0;
+      transform: translateX(.22em);
+      font-family: "STKaiti", "KaiTi", "FangSong", serif;
+      font-size: clamp(38px, 10.5vw, 64px);
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: .08em;
+      text-shadow: 0 0 40px rgba(255, 220, 169, .12);
+    }
+    .intro .subtitle {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-family: "STKaiti", "KaiTi", serif;
+      font-size: 15px;
+      line-height: 2;
+      letter-spacing: .12em;
+    }
+
+    .gift-mark {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      margin: 38px 0 34px;
+      animation: giftFloat 4s ease-in-out infinite;
+    }
+    .gift-mark .box {
+      position: absolute;
+      left: 10px;
+      bottom: 5px;
+      width: 54px;
+      height: 43px;
+      border: 1px solid rgba(255, 218, 156, .68);
+      border-radius: 3px 3px 8px 8px;
+      background: linear-gradient(135deg, rgba(255, 218, 156, .14), rgba(255, 122, 128, .06));
+      box-shadow: 0 0 30px rgba(255, 207, 137, .07);
+    }
+    .gift-mark .lid {
+      position: absolute;
+      left: 5px;
+      top: 22px;
+      width: 64px;
+      height: 13px;
+      border: 1px solid rgba(255, 218, 156, .8);
+      border-radius: 4px;
+      background: #2a0e12;
+    }
+    .gift-mark .ribbon-v {
+      position: absolute;
+      left: 33px;
+      top: 22px;
+      width: 8px;
+      height: 47px;
+      background: rgba(255, 196, 144, .3);
+      border-left: 1px solid rgba(255, 218, 156, .45);
+      border-right: 1px solid rgba(255, 218, 156, .45);
+    }
+    .gift-mark .bow {
+      position: absolute;
+      top: 4px;
+      width: 24px;
+      height: 20px;
+      border: 1px solid rgba(255, 218, 156, .8);
+    }
+    .gift-mark .bow.left { left: 15px; border-radius: 80% 25% 60% 30%; transform: rotate(20deg); }
+    .gift-mark .bow.right { right: 15px; border-radius: 25% 80% 30% 60%; transform: rotate(-20deg); }
+    @keyframes giftFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    .primary-button {
+      position: relative;
+      min-width: 200px;
+      padding: 15px 25px;
+      color: #2a0c10;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(110deg, #f6dcae, #ffe9c7 50%, #f3c6a2);
+      box-shadow: 0 8px 34px rgba(255, 199, 139, .14), inset 0 1px rgba(255, 255, 255, .6);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .primary-button:hover { transform: translateY(-2px); box-shadow: 0 12px 42px rgba(255, 199, 139, .23); }
+    .primary-button:active { transform: translateY(0) scale(.98); }
+    .primary-button .arrow { display: inline-block; margin-left: 12px; transition: transform .25s ease; }
+    .primary-button:hover .arrow { transform: translateX(4px); }
+    .intro .hint {
+      position: absolute;
+      bottom: max(25px, env(safe-area-inset-bottom));
+      margin: 0;
+      color: rgba(255, 226, 208, .72);
+      font-size: 12px;
+      letter-spacing: .12em;
+    }
+
+    .wish-copy {
+      position: absolute;
+      z-index: 8;
+      top: max(9vh, calc(env(safe-area-inset-top) + 66px));
+      left: 24px;
+      right: 24px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.2s .5s ease, transform 1.2s .5s ease;
+      pointer-events: none;
+    }
+    .gift-opened .wish-copy { opacity: 1; transform: translateY(0); }
+    .celebrating .wish-copy { opacity: 0; transform: translateY(-18px); transition-delay: 0s; transition-duration: .8s; }
+    .wish-copy .chapter {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-family: ui-serif, Georgia, serif;
+      font-size: 9px;
+      letter-spacing: .35em;
+      opacity: .68;
+    }
+    .wish-copy h2 {
+      margin: 0;
+      font-family: "STKaiti", "KaiTi", serif;
+      font-size: clamp(28px, 7vw, 42px);
+      font-weight: 400;
+      letter-spacing: .18em;
+    }
+    .wish-copy p:last-child {
+      margin: 12px 0 0;
+      color: rgba(238, 205, 198, .82);
+      font-size: 15px;
+      line-height: 1.8;
+      letter-spacing: .08em;
+    }
+
+    .cake-world {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      opacity: 0;
+      transform: translateY(25px);
+      visibility: hidden;
+      transition: opacity 1.4s .35s ease, transform 1.6s .35s var(--ease), visibility 1.6s;
+      pointer-events: none;
+    }
+    .gift-opened .cake-world { opacity: 1; transform: translateY(0); visibility: visible; }
+    .celebrating .cake-world {
+      opacity: .16;
+      transform: translateY(44vh) scale(.9);
+      transition: opacity 3s 1s ease, transform 3.2s .1s var(--ease), visibility 0s;
+    }
+    .cake-position {
+      position: absolute;
+      left: 50%;
+      bottom: max(13vh, 90px);
+      width: 290px;
+      height: 300px;
+      transform: translateX(-50%);
+      pointer-events: auto;
+    }
+    .cake-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 270px;
+      height: 28px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, .45);
+      filter: blur(13px);
+    }
+    .plate {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: 16px;
+      width: 278px;
+      height: 37px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fff1cf 0%, #e5c184 42%, #9a7440 100%);
+      box-shadow: 0 4px 0 #6b4c22, 0 8px 18px rgba(0, 0, 0, .3), inset 0 2px 3px rgba(255, 255, 255, .65);
+    }
+    .plate::after {
+      content: "";
+      position: absolute;
+      inset: 6px 14px 13px;
+      border: 1px solid rgba(110, 78, 34, .35);
+      border-radius: 50%;
+    }
+    .cake-body {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 39px;
+      width: 226px;
+      height: 136px;
+      transform: translateX(-50%);
+      border-radius: 12px 12px 42px 42px / 10px 10px 20px 20px;
+      background:
+        radial-gradient(ellipse at 18% 40%, rgba(255,255,255,.2) 0 1px, transparent 2px),
+        linear-gradient(90deg, #9a1f2c, #c93a3a 26%, #e8544a 50%, #c23540 77%, #7d1724);
+      background-size: 31px 29px, 100% 100%;
+      box-shadow: inset 0 -15px 24px rgba(70, 10, 18, .32), 0 9px 12px rgba(0, 0, 0, .18);
+    }
+    .cake-body::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 40px;
+      height: 2px;
+      background: rgba(255, 224, 204, .22);
+      box-shadow: 0 42px rgba(255, 224, 204, .16);
+    }
+    .cake-body::after {
+      content: "福 寿 绵 长";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 68px;
+      text-align: center;
+      color: rgba(255, 233, 214, .9);
+      font-family: "STKaiti", "KaiTi", serif;
+      font-size: 13px;
+      letter-spacing: .34em;
+      text-indent: .34em;
+      text-shadow: 0 1px 1px rgba(70, 10, 18, .45);
+    }
+    .icing {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      bottom: 151px;
+      width: 232px;
+      height: 51px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 45% 30%, #fff7e9, #f4ddce 65%, #d8b8b4);
+      box-shadow: inset 0 -5px 10px rgba(153, 93, 101, .12), 0 3px 3px rgba(101, 51, 66, .12);
+    }
+    .icing-drips {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      bottom: 132px;
+      width: 220px;
+      height: 38px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #e7cbc3, #f8e6d7 40%, #e7cbc3);
+      clip-path: polygon(0 0, 100% 0, 100% 24%, 96% 24%, 94% 78%, 91% 86%, 88% 26%, 79% 26%, 77% 62%, 74% 70%, 71% 25%, 60% 25%, 58% 89%, 55% 98%, 52% 25%, 43% 25%, 41% 56%, 38% 65%, 35% 25%, 24% 25%, 22% 80%, 19% 88%, 16% 25%, 7% 25%, 5% 61%, 3% 68%, 0 27%);
+      opacity: .96;
+    }
+    .berry {
+      position: absolute;
+      z-index: 6;
+      bottom: 183px;
+      width: 23px;
+      height: 19px;
+      border-radius: 48% 52% 55% 45%;
+      background: radial-gradient(circle at 35% 25%, #f58d92, #b7445d 60%, #72283f);
+      box-shadow: inset -3px -2px 5px rgba(78, 19, 44, .25), 0 3px 3px rgba(70, 25, 41, .2);
+    }
+    .berry::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: -7px;
+      width: 9px;
+      height: 10px;
+      border-radius: 100% 0;
+      background: #718a66;
+      transform: rotate(-25deg);
+    }
+    .berry.one { left: 83px; transform: rotate(-12deg); }
+    .berry.two { right: 78px; transform: rotate(13deg) scale(.9); }
+    .berry.three { left: 137px; bottom: 190px; transform: scale(.75); }
+
+    .candle {
+      position: absolute;
+      z-index: 7;
+      left: 50%;
+      bottom: 190px;
+      width: 17px;
+      height: 76px;
+      transform: translateX(-50%);
+      border-radius: 4px 4px 2px 2px;
+      background: repeating-linear-gradient(135deg, #fff0d8 0 8px, #efc98d 8px 14px);
+      box-shadow: inset -3px 0 4px rgba(120, 70, 30, .2), 0 2px 3px rgba(80, 40, 20, .18);
+    }
+    .wick {
+      position: absolute;
+      left: 50%;
+      top: -9px;
+      width: 2px;
+      height: 11px;
+      transform: translateX(-50%);
+      border-radius: 2px;
+      background: #4f3c3c;
+    }
+    .flame-glow {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      bottom: 254px;
+      width: 155px;
+      height: 155px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 189, 101, .2), rgba(255, 161, 83, .05) 43%, transparent 68%);
+      filter: blur(4px);
+      animation: glowPulse 2.2s ease-in-out infinite;
+      transition: opacity .5s ease;
+      pointer-events: none;
+    }
+    .flame {
+      position: absolute;
+      z-index: 9;
+      left: 50%;
+      bottom: 264px;
+      width: 22px;
+      height: 40px;
+      transform: translateX(-50%);
+      transform-origin: 50% 100%;
+      border-radius: 60% 40% 58% 42% / 72% 65% 35% 28%;
+      background: radial-gradient(ellipse at 50% 78%, #fffce2 0 16%, #ffe38b 28%, #ffac4d 55%, #ed714b 75%, rgba(255, 103, 61, .1) 76%);
+      box-shadow: 0 0 12px #ffbd68, 0 0 30px rgba(255, 156, 79, .55);
+      animation: flicker 1.15s ease-in-out infinite alternate;
+      transition: opacity .32s ease, transform .4s ease;
+      pointer-events: none;
+    }
+    .flame::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      bottom: 3px;
+      width: 7px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 225, .8);
+      filter: blur(1px);
+    }
+    @keyframes flicker {
+      0% { transform: translateX(-50%) rotate(-2deg) scale(.96, 1); }
+      35% { transform: translateX(-50%) rotate(3deg) scale(1.03, .97); }
+      70% { transform: translateX(-50%) rotate(-1deg) scale(.94, 1.05); }
+      100% { transform: translateX(-50%) rotate(2deg) scale(1, .98); }
+    }
+    @keyframes glowPulse { 50% { opacity: .72; transform: translateX(-50%) scale(1.08); } }
+    .blown .flame { opacity: 0; transform: translateX(-50%) translateY(-7px) scale(.15, .55); animation: none; }
+    .blown .flame-glow { opacity: 0; animation: none; }
+    .candle-smoke {
+      position: absolute;
+      z-index: 10;
+      left: 50%;
+      bottom: 270px;
+      width: 12px;
+      height: 38px;
+      transform: translateX(-50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .blown .candle-smoke { animation: firstSmoke 1.7s ease-out forwards; }
+    .candle-smoke::before, .candle-smoke::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      bottom: 0;
+      width: 9px;
+      height: 25px;
+      border-left: 3px solid rgba(224, 216, 222, .6);
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+    .candle-smoke::after { left: -3px; bottom: 15px; transform: rotate(25deg); opacity: .5; }
+    @keyframes firstSmoke {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(.5); }
+      18% { opacity: .85; }
+      100% { opacity: 0; transform: translate(-38%, -90px) scale(2.2); }
+    }
+    .flame-hit {
+      position: absolute;
+      z-index: 15;
+      left: 50%;
+      bottom: 30px;
+      width: 250px;
+      height: 345px;
+      transform: translateX(-50%);
+      border: 0;
+      border-radius: 40px;
+      background: transparent;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .blown .flame-hit { pointer-events: none; }
+    .swipe-guide {
+      position: absolute;
+      z-index: 8;
+      left: calc(50% + 44px);
+      bottom: 282px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 238, 211, .58);
+      font-size: 13px;
+      letter-spacing: .05em;
+      white-space: nowrap;
+      animation: swipeHint 2.4s ease-in-out infinite;
+      transition: opacity .4s ease;
+      pointer-events: none;
+    }
+    .swipe-guide svg { width: 20px; height: 20px; }
+    .blown .swipe-guide { opacity: 0; animation: none; }
+    @keyframes swipeHint { 0%, 100% { transform: translateY(4px); opacity: .4; } 50% { transform: translateY(-5px); opacity: .9; } }
+
+    .blow-controls {
+      position: absolute;
+      z-index: 16;
+      left: 50%;
+      bottom: max(3.5vh, calc(env(safe-area-inset-bottom) + 10px));
+      display: none; /* 外婆版：隐藏麦克风，避免权限弹窗打扰；点一下即可熄烛 */
+      flex-direction: column;
+      align-items: center;
+      width: 90%;
+      transform: translateX(-50%);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s 1.1s ease, visibility 1s;
+    }
+    .gift-opened .blow-controls { opacity: 1; visibility: visible; }
+    .celebrating .blow-controls { opacity: 0; visibility: hidden; transition-delay: 0s; transition-duration: .5s; pointer-events: none; }
+    .mic-button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      color: rgba(255, 240, 219, .72);
+      border: 1px solid rgba(255, 229, 199, .18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .035);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      letter-spacing: .08em;
+      cursor: pointer;
+    }
+    .mic-button:hover { background: rgba(255, 255, 255, .07); }
+    .mic-button.listening { color: var(--gold); border-color: rgba(255, 217, 145, .45); }
+    .mic-button svg { width: 14px; height: 14px; }
+    .mic-status {
+      min-height: 16px;
+      margin: 7px 0 0;
+      color: rgba(222, 203, 210, .45);
+      font-size: 10px;
+      letter-spacing: .04em;
+      text-align: center;
+    }
+
+    .finale {
+      position: absolute;
+      z-index: 18;
+      left: 24px;
+      right: 24px;
+      bottom: max(8vh, calc(env(safe-area-inset-bottom) + 48px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px);
+      pointer-events: none;
+    }
+    .celebrated .finale {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 1.8s ease, transform 1.8s var(--ease), visibility 1.8s;
+      pointer-events: auto;
+    }
+    .finale .small {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-family: ui-serif, Georgia, serif;
+      font-size: 10px;
+      letter-spacing: .4em;
+    }
+    .finale h2 {
+      margin: 0;
+      font-family: "STKaiti", "KaiTi", serif;
+      font-size: clamp(25px, 6.4vw, 38px);
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: .12em;
+      text-shadow: 0 0 24px rgba(255, 110, 110, .25);
+    }
+    .finale .love {
+      margin: 12px 0 0;
+      color: rgba(255, 232, 221, .85);
+      font-family: "STKaiti", "KaiTi", serif;
+      font-size: 14px;
+      letter-spacing: .18em;
+    }
+    .replay-button {
+      margin-top: 24px;
+      padding: 9px 16px;
+      color: rgba(255, 237, 222, .75);
+      border: 0;
+      border-bottom: 1px solid rgba(255, 237, 222, .3);
+      background: transparent;
+      font-size: 11px;
+      letter-spacing: .12em;
+      cursor: pointer;
+    }
+    .replay-button:hover { color: var(--cream); }
+
+    .toast {
+      position: absolute;
+      z-index: 50;
+      left: 50%;
+      bottom: max(90px, calc(env(safe-area-inset-bottom) + 80px));
+      width: max-content;
+      max-width: calc(100% - 48px);
+      padding: 10px 16px;
+      transform: translate(-50%, 10px);
+      color: rgba(255, 244, 225, .85);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      background: rgba(40, 10, 14, .9);
+      backdrop-filter: blur(12px);
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, transform .3s ease, visibility .3s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (min-width: 700px) {
+      .cake-position { bottom: max(10vh, 80px); transform: translateX(-50%) scale(1.08); }
+      .wish-copy { top: 8vh; }
+      .intro .subtitle { font-size: 17px; }
+      .finale { bottom: 7vh; }
+    }
+    @media (max-height: 680px) {
+      .cake-position { bottom: 62px; transform: translateX(-50%) scale(.82); transform-origin: 50% 100%; }
+      .wish-copy { top: 55px; }
+      .wish-copy p:last-child { margin-top: 7px; }
+      .blow-controls { bottom: 8px; }
+      .mic-status { display: none; }
+      .gift-mark { margin: 24px 0; transform: scale(.85); }
+      .finale { bottom: 35px; }
+      .finale h2 { font-size: 25px; }
+      .replay-button { margin-top: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gift-mark, .flame, .flame-glow, .swipe-guide { animation-duration: 4s; }
+    }
+  </style>
+</head>
+<body>
+  <main class="experience" id="experience">
+    <canvas id="nightCanvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <canvas id="magicCanvas" aria-hidden="true"></canvas>
+
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="关闭音乐" title="关闭音乐">
+      <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 5m0-5-5 5"/></svg>
+    </button>
+
+    <section class="intro" id="intro" aria-labelledby="introTitle">
+      <p class="eyebrow">福寿康宁 · 七十华诞</p>
+      <h1 id="introTitle">松鹤长春，<br />福寿绵长。</h1>
+      <p class="subtitle">七十年的温柔与牵挂<br />都值得我们好好珍藏。</p>
+      <div class="gift-mark" aria-hidden="true">
+        <span class="bow left"></span><span class="bow right"></span>
+        <span class="lid"></span><span class="box"></span><span class="ribbon-v"></span>
+      </div>
+      <button class="primary-button" id="openGift" type="button">打开这份礼物<span class="arrow">→</span></button>
+      <p class="hint">建议打开声音 · 有一段祝福想送给您</p>
+    </section>
+
+    <section class="wish-copy" aria-live="polite">
+      <p class="chapter">寿宴祈福</p>
+      <h2>许个心愿吧</h2>
+      <p>轻触烛火，把心愿说给寿星听</p>
+    </section>
+
+    <div class="cake-world" id="cakeWorld" aria-hidden="true">
+      <div class="cake-position" id="cakePosition">
+        <div class="cake-shadow"></div>
+        <div class="plate"></div>
+        <div class="cake-body"></div>
+        <div class="icing-drips"></div>
+        <div class="icing"></div>
+        <span class="berry one"></span><span class="berry two"></span><span class="berry three"></span>
+        <div class="candle"><span class="wick"></span></div>
+        <div class="flame-glow"></div>
+        <div class="flame" id="flame"></div>
+        <div class="candle-smoke"></div>
+        <div class="swipe-guide" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6a2 2 0 0 1 4 0v5-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v4c0 4-3 7-7 7h-1c-3 0-5-1-7-4l-3-4a2 2 0 0 1 3-2l3 2"/></svg>
+          <span>点蜡烛</span>
+        </div>
+        <button class="flame-hit" id="flameHit" type="button" aria-label="点一下蜡烛，熄灭它"></button>
+      </div>
+    </div>
+
+    <div class="blow-controls" id="blowControls">
+      <button class="mic-button" id="micButton" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+        <span id="micLabel">用声音吹灭</span>
+      </button>
+      <p class="mic-status" id="micStatus">声音识别需允许麦克风权限，也可以直接划过蜡烛</p>
+    </div>
+
+    <section class="finale" aria-live="polite">
+      <p class="small">岁 岁 安 康</p>
+      <h2>愿您往后的岁月<br />身康体健，笑口常开</h2>
+      <p class="love">恭贺外婆七十大寿 · 福寿绵长</p>
+      <button class="replay-button" id="replayButton" type="button">再看一次 ↻</button>
+    </section>
+
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      const experience = $("experience");
+      const openGift = $("openGift");
+      const flameHit = $("flameHit");
+      const flame = $("flame");
+      const micButton = $("micButton");
+      const micLabel = $("micLabel");
+      const micStatus = $("micStatus");
+      const soundToggle = $("soundToggle");
+      const replayButton = $("replayButton");
+      const toast = $("toast");
+      const nightCanvas = $("nightCanvas");
+      const magicCanvas = $("magicCanvas");
+      const nightCtx = nightCanvas.getContext("2d");
+      const magicCtx = magicCanvas.getContext("2d");
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let stars = [];
+      let heartParticles = [];
+      let sparkles = [];
+      let magicStart = 0;
+      let magicRunning = false;
+      const magicCenter = { x: 0, y: 0 };
+      let celebrationTimers = [];
+      let isBlown = false;
+      let toastTimer = 0;
+      let swipeStart = null;
+      let micStream = null;
+      let micFrame = 0;
+      let micSource = null;
+      let analyser = null;
+
+      const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+      const easeInOut = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const random = (min, max) => min + Math.random() * (max - min);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        [nightCanvas, magicCanvas].forEach((canvas) => {
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          canvas.style.width = width + "px";
+          canvas.style.height = height + "px";
+        });
+        nightCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        magicCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        makeStars();
+      }
+
+      function makeStars() {
+        const count = Math.round(clamp(width * height / 11000, 45, 125));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height * .78,
+          r: random(.35, 1.25),
+          a: random(.12, .6),
+          speed: random(.0006, .002),
+          phase: random(0, Math.PI * 2)
+        }));
+      }
+
+      function drawNight(time) {
+        nightCtx.clearRect(0, 0, width, height);
+        stars.forEach((star) => {
+          const alpha = star.a * (.62 + Math.sin(time * star.speed + star.phase) * .38);
+          nightCtx.beginPath();
+          nightCtx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+          nightCtx.fillStyle = `rgba(255, 224, 196, ${alpha})`;
+          nightCtx.fill();
+        });
+        requestAnimationFrame(drawNight);
+      }
+
+      // 祝寿小调由浏览器即时合成，五声音阶，不依赖音频文件或外部服务。
+      const audio = {
+        context: null,
+        master: null,
+        timer: null,
+        nextTime: 0,
+        index: 0,
+        muted: false,
+        started: false,
+        notes: [
+          ["C5", 1], ["D5", 1], ["E5", 1], ["G5", 3],
+          ["E5", 1], ["D5", 1], ["C5", 2], ["A4", 2],
+          ["C5", 1], ["D5", 1], ["E5", 1], ["D5", 1], ["C5", 2],
+          ["G4", 1], ["A4", 1], ["C5", 1], ["D5", 1], ["C5", 2], [null, 2]
+        ],
+        frequency(note) {
+          const map = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+          return map[note];
+        },
+        init() {
+          if (this.context) return;
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          this.context = new AudioContext();
+          this.master = this.context.createGain();
+          this.master.gain.value = .2;
+          this.master.connect(this.context.destination);
+        },
+        async start() {
+          this.init();
+          if (!this.context) return;
+          try { await this.context.resume(); } catch (_) {}
+          if (this.started) return;
+          this.started = true;
+          this.nextTime = this.context.currentTime + .08;
+          this.index = 0;
+          this.scheduler();
+          this.timer = window.setInterval(() => this.scheduler(), 100);
+        },
+        scheduler() {
+          if (!this.context) return;
+          const beat = 60 / 88;
+          while (this.nextTime < this.context.currentTime + .35) {
+            const [note, beats] = this.notes[this.index];
+            const duration = beats * beat;
+            if (note) this.playNote(this.frequency(note), this.nextTime, Math.min(duration * .88, 1.1));
+            this.nextTime += duration;
+            this.index = (this.index + 1) % this.notes.length;
+          }
+        },
+        playNote(frequency, time, duration) {
+          const gain = this.context.createGain();
+          const tone = this.context.createOscillator();
+          const harmonic = this.context.createOscillator();
+          const harmonicGain = this.context.createGain();
+          tone.type = "sine";
+          harmonic.type = "triangle";
+          tone.frequency.setValueAtTime(frequency, time);
+          harmonic.frequency.setValueAtTime(frequency * 2, time);
+          harmonicGain.gain.value = .09;
+          gain.gain.setValueAtTime(0, time);
+          gain.gain.linearRampToValueAtTime(.62, time + .025);
+          gain.gain.exponentialRampToValueAtTime(.18, time + .18);
+          gain.gain.exponentialRampToValueAtTime(.001, time + duration);
+          tone.connect(gain);
+          harmonic.connect(harmonicGain);
+          harmonicGain.connect(gain);
+          gain.connect(this.master);
+          tone.start(time);
+          harmonic.start(time);
+          tone.stop(time + duration + .03);
+          harmonic.stop(time + duration + .03);
+        },
+        toggle() {
+          this.muted = !this.muted;
+          this.init();
+          if (this.master && this.context) {
+            this.master.gain.cancelScheduledValues(this.context.currentTime);
+            this.master.gain.setTargetAtTime(this.muted ? 0 : .2, this.context.currentTime, .04);
+          }
+          return this.muted;
+        },
+        restart() {
+          if (!this.context) return;
+          this.index = 0;
+          this.nextTime = this.context.currentTime + .08;
+        }
+      };
+
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("show");
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2800);
+      }
+
+      function beginGift() {
+        if (experience.classList.contains("gift-opened")) return;
+        experience.classList.add("gift-opened");
+        $("cakeWorld").setAttribute("aria-hidden", "false");
+        audio.start();
+        window.setTimeout(() => flameHit.focus({ preventScroll: true }), 1500);
+      }
+
+      function shouPoints(lineSize, centerX, centerY) {
+        const canvasSize = 240;
+        const sample = document.createElement("canvas");
+        sample.width = canvasSize;
+        sample.height = canvasSize;
+        const pen = sample.getContext("2d", { willReadFrequently: true });
+        const raw = [];
+        if (pen) {
+          pen.fillStyle = "#fff";
+          pen.font = '700 170px "STKaiti", "KaiTi", "Songti SC", "SimSun", serif';
+          pen.textAlign = "center";
+          pen.textBaseline = "middle";
+          pen.fillText("寿", canvasSize / 2, canvasSize / 2 + 4);
+          const data = pen.getImageData(0, 0, canvasSize, canvasSize).data;
+          for (let y = 8; y < canvasSize - 8; y += 3) {
+            for (let x = 8; x < canvasSize - 8; x += 3) {
+              if (data[(y * canvasSize + x) * 4 + 3] > 60) raw.push({ x, y });
+            }
+          }
+        }
+        if (!raw.length) {
+          for (let index = 0; index < 160; index += 1) {
+            const angle = (index / 160) * Math.PI * 2;
+            raw.push({ x: canvasSize / 2 + Math.cos(angle) * 60, y: canvasSize / 2 + Math.sin(angle) * 60 });
+          }
+        }
+        // 用实际墨迹外框居中并统一缩放，避免字体侧边距把寿字顶偏
+        let minX = Infinity;
+        let maxX = -Infinity;
+        let minY = Infinity;
+        let maxY = -Infinity;
+        raw.forEach((point) => {
+          if (point.x < minX) minX = point.x;
+          if (point.x > maxX) maxX = point.x;
+          if (point.y < minY) minY = point.y;
+          if (point.y > maxY) maxY = point.y;
+        });
+        const glyphW = Math.max(1, maxX - minX);
+        const glyphH = Math.max(1, maxY - minY);
+        const scale = lineSize / Math.max(glyphW, glyphH);
+        const midX = (minX + maxX) / 2;
+        const midY = (minY + maxY) / 2;
+        return raw.map((point) => ({
+          x: centerX + (point.x - midX) * scale,
+          y: centerY + (point.y - midY) * scale
+        }));
+      }
+
+      function prepareMagic() {
+        const flameRect = flame.getBoundingClientRect();
+        const originX = flameRect.left + flameRect.width / 2;
+        const originY = flameRect.top + flameRect.height * .45;
+        const centerX = width / 2;
+        const centerY = height * (height < 680 ? .4 : .41);
+        const lineSize = Math.min(width * .6, height * .4);
+        const count = width < 420 ? 460 : 540;
+        magicCenter.x = centerX;
+        magicCenter.y = centerY;
+
+        const points = shouPoints(lineSize, centerX, centerY);
+        for (let i = points.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const swap = points[i];
+          points[i] = points[j];
+          points[j] = swap;
+        }
+        heartParticles = Array.from({ length: count }, (_, index) => {
+          const target = points[index % points.length];
+          return {
+            originX: originX + random(-5, 5),
+            originY: originY + random(-3, 3),
+            targetX: target.x + random(-.6, .6),
+            targetY: target.y + random(-.6, .6),
+            delay: (index / count) * 1.05 + random(0, .3),
+            drift: random(-38, 38),
+            rise: random(90, Math.max(120, originY * .38)),
+            radius: random(.5, 1.4),
+            phase: random(0, Math.PI * 2),
+            twinkle: random(.0015, .004)
+          };
+        });
+        sparkles = Array.from({ length: 34 }, () => {
+          const target = points[Math.floor(Math.random() * points.length)];
+          const angle = random(0, Math.PI * 2);
+          const spread = random(0, 13);
+          return {
+            x: target.x + Math.cos(angle) * spread,
+            y: target.y + Math.sin(angle) * spread,
+            phase: random(0, Math.PI * 2),
+            size: random(1, 2.2)
+          };
+        });
+        magicStart = performance.now();
+        magicRunning = true;
+        requestAnimationFrame(drawMagic);
+      }
+
+      function drawMagic(now) {
+        if (!magicRunning) return;
+        const elapsed = (now - magicStart) / 1000;
+        magicCtx.clearRect(0, 0, width, height);
+
+        const heartProgress = clamp((elapsed - 1.25) / 2.2);
+        if (heartProgress > 0) {
+          const glow = magicCtx.createRadialGradient(magicCenter.x, magicCenter.y, 0, magicCenter.x, magicCenter.y, Math.min(width * .43, 220));
+          glow.addColorStop(0, `rgba(255, 196, 120, ${.13 * heartProgress})`);
+          glow.addColorStop(.55, `rgba(255, 176, 106, ${.055 * heartProgress})`);
+          glow.addColorStop(1, "rgba(255, 176, 106, 0)");
+          magicCtx.fillStyle = glow;
+          magicCtx.fillRect(0, 0, width, height);
+        }
+
+        heartParticles.forEach((particle) => {
+          const raw = clamp((elapsed - particle.delay) / 3.05);
+          if (raw <= 0) return;
+          const progress = easeInOut(raw);
+          const lift = Math.sin(progress * Math.PI) * particle.rise;
+          const curve = Math.sin(progress * Math.PI) * particle.drift;
+          let x = particle.originX + (particle.targetX - particle.originX) * progress + curve;
+          let y = particle.originY + (particle.targetY - particle.originY) * progress - lift;
+          x += Math.sin(elapsed * 1.6 + particle.phase) * (1 - progress) * 7;
+          y += Math.cos(elapsed * 1.3 + particle.phase) * (1 - progress) * 4;
+          const pink = clamp((raw - .54) / .4);
+          const pulse = .7 + Math.sin(now * particle.twinkle + particle.phase) * .3;
+          const alpha = clamp(raw * 4) * (.36 + pink * .5) * pulse;
+          const red = Math.round(244 + (255 - 244) * pink);
+          const green = Math.round(214 - 16 * pink);
+          const blue = Math.round(170 - 50 * pink);
+          magicCtx.beginPath();
+          magicCtx.arc(x, y, particle.radius * (1 + pink * .35), 0, Math.PI * 2);
+          magicCtx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+          magicCtx.shadowColor = pink > .2 ? "rgba(255, 196, 110, .9)" : "rgba(240, 224, 210, .35)";
+          magicCtx.shadowBlur = pink * 10;
+          magicCtx.fill();
+          magicCtx.shadowBlur = 0;
+        });
+
+        if (elapsed > 2.8) {
+          sparkles.forEach((sparkle) => {
+            const alpha = clamp((elapsed - 2.8) / 1.2) * (.3 + .7 * Math.abs(Math.sin(now * .0015 + sparkle.phase)));
+            magicCtx.strokeStyle = `rgba(255, 220, 190, ${alpha})`;
+            magicCtx.lineWidth = .7;
+            magicCtx.beginPath();
+            magicCtx.moveTo(sparkle.x - sparkle.size * 2, sparkle.y);
+            magicCtx.lineTo(sparkle.x + sparkle.size * 2, sparkle.y);
+            magicCtx.moveTo(sparkle.x, sparkle.y - sparkle.size * 2);
+            magicCtx.lineTo(sparkle.x, sparkle.y + sparkle.size * 2);
+            magicCtx.stroke();
+          });
+        }
+        requestAnimationFrame(drawMagic);
+      }
+
+      function extinguish() {
+        if (isBlown) return;
+        isBlown = true;
+        experience.classList.add("blown", "celebrating");
+        stopMicrophone();
+        prepareMagic();
+        celebrationTimers.push(window.setTimeout(() => {
+          experience.classList.add("celebrated");
+        }, 3500));
+      }
+
+      async function startMicrophone() {
+        if (isBlown || micStream) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("当前打开方式不能用麦克风，直接划过火焰就可以。部署成 HTTPS 网站后可使用吹气。 ");
+          return;
+        }
+        micLabel.textContent = "正在请求权限…";
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          });
+          audio.init();
+          if (!audio.context) throw new Error("AudioContext unavailable");
+          await audio.context.resume();
+          micSource = audio.context.createMediaStreamSource(micStream);
+          analyser = audio.context.createAnalyser();
+          analyser.fftSize = 512;
+          micSource.connect(analyser);
+          const samples = new Uint8Array(analyser.fftSize);
+          let loudFrames = 0;
+          micLabel.textContent = "正在听… 请吹一口气";
+          micStatus.textContent = "靠近手机底部轻轻吹气，不用很大声";
+          micButton.classList.add("listening");
+
+          const listen = () => {
+            if (!analyser || isBlown) return;
+            analyser.getByteTimeDomainData(samples);
+            let sum = 0;
+            for (let i = 0; i < samples.length; i++) {
+              const value = (samples[i] - 128) / 128;
+              sum += value * value;
+            }
+            const rms = Math.sqrt(sum / samples.length);
+            loudFrames = rms > .065 ? loudFrames + 1 : Math.max(0, loudFrames - 1);
+            micStatus.textContent = loudFrames > 0 ? "听到了，再吹一下…" : "靠近手机底部轻轻吹气，不用很大声";
+            if (loudFrames >= 3) {
+              extinguish();
+              return;
+            }
+            micFrame = requestAnimationFrame(listen);
+          };
+          listen();
+        } catch (error) {
+          stopMicrophone();
+          showToast("没有拿到麦克风权限。没关系，轻轻划过火焰也能许愿。");
+        }
+      }
+
+      function stopMicrophone() {
+        cancelAnimationFrame(micFrame);
+        if (micStream) micStream.getTracks().forEach((track) => track.stop());
+        try { if (micSource) micSource.disconnect(); } catch (_) {}
+        micStream = null;
+        micSource = null;
+        analyser = null;
+        micButton.classList.remove("listening");
+        micLabel.textContent = "用声音吹灭";
+        micStatus.textContent = "声音识别需允许麦克风权限，也可以直接划过蜡烛";
+      }
+
+      function replay() {
+        stopMicrophone();
+        celebrationTimers.forEach(window.clearTimeout);
+        celebrationTimers = [];
+        magicRunning = false;
+        magicCtx.clearRect(0, 0, width, height);
+        heartParticles = [];
+        sparkles = [];
+        experience.classList.remove("blown", "celebrating", "celebrated");
+        isBlown = false;
+        audio.restart();
+        window.setTimeout(() => flameHit.focus({ preventScroll: true }), 200);
+      }
+
+      openGift.addEventListener("click", beginGift);
+      soundToggle.addEventListener("click", () => {
+        const muted = audio.toggle();
+        soundToggle.classList.toggle("muted", muted);
+        soundToggle.setAttribute("aria-label", muted ? "打开音乐" : "关闭音乐");
+        soundToggle.title = muted ? "打开音乐" : "关闭音乐";
+      });
+      micButton.addEventListener("click", () => micStream ? stopMicrophone() : startMicrophone());
+      replayButton.addEventListener("click", replay);
+
+      flameHit.addEventListener("pointerdown", (event) => {
+        if (isBlown) return;
+        swipeStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+        flameHit.setPointerCapture(event.pointerId);
+      });
+      flameHit.addEventListener("pointermove", (event) => {
+        if (!swipeStart || swipeStart.id !== event.pointerId || isBlown) return;
+        const distance = Math.hypot(event.clientX - swipeStart.x, event.clientY - swipeStart.y);
+        if (distance > 14) extinguish();
+      });
+      flameHit.addEventListener("pointerup", (event) => {
+        const wasPressed = Boolean(swipeStart) && swipeStart.id === event.pointerId;
+        swipeStart = null;
+        // 外婆版：点一下也能熄烛，不强求划动手势。
+        if (wasPressed && !isBlown) extinguish();
+      });
+      flameHit.addEventListener("pointercancel", () => { swipeStart = null; });
+
+      // 老版本微信/安卓 WebView 没有 PointerEvent 时，保留触摸划动路径。
+      if (!window.PointerEvent) {
+        let touchStart = null;
+        flameHit.addEventListener("touchstart", (event) => {
+          const touch = event.changedTouches[0];
+          touchStart = { x: touch.clientX, y: touch.clientY };
+          event.preventDefault();
+        }, { passive: false });
+        flameHit.addEventListener("touchmove", (event) => {
+          if (!touchStart || isBlown) return;
+          const touch = event.changedTouches[0];
+          if (Math.hypot(touch.clientX - touchStart.x, touch.clientY - touchStart.y) > 14) extinguish();
+          event.preventDefault();
+        }, { passive: false });
+        flameHit.addEventListener("touchend", () => {
+          const wasPressed = Boolean(touchStart);
+          touchStart = null;
+          if (wasPressed && !isBlown) extinguish();
+        });
+      }
+      flameHit.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          extinguish();
+        }
+      });
+
+      window.addEventListener("resize", resize, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && micStream) stopMicrophone();
+      });
+      resize();
+      requestAnimationFrame(drawNight);
+    })();
+  </script>
+</body>
+</html>
